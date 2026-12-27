@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhập vai Sinh Viên Y – POM 1</title>
+<meta name="claude:search" content="Trang luyện nhập vai bác sĩ cho sinh viên y với 10 tình huống lâm sàng, mỗi ca 11 mục về bệnh sử, cung cấp thông tin và tính chuyên nghiệp. Người học trả lời, xem gợi ý, tự chấm, có đồng hồ đếm ngược. Giao diện tối giản hồng anh đào, hiệu ứng kính. Còn gọi là luyện thi OSCE, luyện giao tiếp y khoa.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#4a2333;--soft:#7d5866;--teal:#ffb7c5;--on:#4a2333;--coral:#b0365f;--glass:rgba(255,241,245,.7);--edge:#ffd6df;--shine:rgba(255,183,197,.35)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(80px);opacity:.22;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+body::before{background:var(--teal);top:-20vmax;right:-15vmax}body::after{background:var(--coral);bottom:-30vmax;left:-20vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-8vw,10vh) scale(1.15)}}
+main,nav,footer{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;padding-top:18px;font-weight:600}nav a{color:var(--soft);text-decoration:none;font-weight:400;margin-left:16px}
+section{padding:64px 0}h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.2;font-weight:700;letter-spacing:-.02em}h2{font-size:1.7rem;margin-bottom:24px}h3{font-size:1.05rem}
+p,.soft{color:var(--soft)}
+.glass{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--edge);border-radius:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px}
+.glass::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,var(--shine),transparent);transform:skewX(-18deg);pointer-events:none;animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-70%}85%,100%{left:140%}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.hero{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}.hero p{margin:18px 0 26px;font-size:1.1rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--teal);border-radius:99px;padding:11px 22px;background:var(--teal);color:var(--on);text-decoration:none;display:inline-block;transition:transform .2s}
+button:hover,.btn:hover{transform:translateY(-2px)}.ghost{background:transparent;color:var(--teal)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.bubble{padding:12px 16px;border-radius:16px 16px 16px 4px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);margin:10px 0}
+.me{border-radius:16px 16px 4px 16px;margin-left:36px;background:var(--teal);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{padding:7px 14px;font-size:.9rem}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:12px;padding:12px;margin:8px 0 12px}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}#time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--coral)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+details{margin-bottom:12px}summary{cursor:pointer;font-weight:600}
+.cta{text-align:center}.cta p{margin:0 0 20px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}.reveal.on{opacity:1;transform:none}
+footer{padding-bottom:30px;font-size:.85rem;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.glass::after{display:none}}
+.ghost,nav a:hover{color:#a52f58}
+.patient{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.patient .bubble{margin:4px 0}
+.ava{width:68px;height:68px;flex:none;display:block}
+.chips button{display:flex;flex-direction:column;align-items:center;gap:4px;width:108px;border-radius:18px;padding:10px 6px;font-size:.8rem;line-height:1.35}
+.chips button.ghost{background:#fff;color:var(--ink)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+</style>
+</head>
+<body>
+<nav><span>POM 1</span><span><a href="#sim">Nhập vai</a><a href="#faq">FAQ</a></span></nav>
+<main>
+<section class="hero">
+  <div>
+    <h1>Hôm nay, bạn là bác sĩ.</h1>
+    <p>Nhập vai Sinh Viên Y – POM 1: luyện hỏi bệnh, giải thích và ứng xử qua 10 tình huống trước khi vào phòng thi.</p>
+    <div class="row"><a class="btn" href="#sim">Bắt đầu nhập vai</a><a class="btn ghost" href="#features">Xem tính năng</a></div>
+  </div>
+  <div class="glass">
+    <div class="patient"><span data-ava="1"></span><div class="bubble">Bác sĩ ơi, sao không truyền dịch cho con tôi ngay từ đầu?</div></div>
+    <div class="bubble me">Tôi hiểu chị đang rất lo. Để tôi giải thích diễn biến của bé.</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Bạn được gì</h2>
+  <div class="grid">
+    <div class="glass"><h3>Bớt run khi thi</h3><p>Tập nói thành lời nhiều lần trước khi gặp bệnh nhân giả.</p></div>
+    <div class="glass"><h3>Không sót ý</h3><p>So câu trả lời của bạn với gợi ý ở từng lượt.</p></div>
+    <div class="glass"><h3>Giao tiếp ấm hơn</h3><p>Luyện đồng cảm, trung thực và bảo mật trong tình huống khó.</p></div>
+  </div>
+</section>
+
+<section id="features" class="reveal">
+  <h2>Tính năng</h2>
+  <div class="grid">
+    <div class="glass"><h3>10 tình huống</h3><p>Từ liệt mặt, viêm phổi đến viêm ruột thừa.</p></div>
+    <div class="glass"><h3>Đủ 3 trạm</h3><p>11 mục: 1 mục trạm 1, 9 mục trạm 2, 1 mục trạm 3.</p></div>
+    <div class="glass"><h3>Đồng hồ 6 phút</h3><p>Tự đặt lại khi bạn sang trạm mới.</p></div>
+  </div>
+</section>
+
+<section id="sim">
+  <h2>Phòng nhập vai</h2>
+  <p>Chọn một ca bệnh, trả lời (gõ hoặc nói to), rồi xem gợi ý.</p><br>
+  <div class="chips" id="chips"></div>
+  <div class="glass" id="stage" aria-live="polite"></div>
+</section>
+
+<section class="reveal">
+  <div class="glass cta">
+    <h2>Sẵn sàng cho ca tiếp theo?</h2>
+    <p>Để hệ thống bốc ngẫu nhiên, giống như lúc đi thi.</p>
+    <button id="random">Bốc một ca ngẫu nhiên</button>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <h2>Câu hỏi thường gặp</h2>
+  <details class="glass"><summary>Học sinh chưa học y có dùng được không?</summary><p>Được, để tìm hiểu cách bác sĩ giao tiếp. Đừng dùng nội dung này để tự chẩn đoán hay chữa bệnh.</p></details>
+  <details class="glass"><summary>Gợi ý có phải đáp án chuẩn không?</summary><p>Không. Đây là ý chính để luyện tập; hãy đối chiếu giáo trình và lời sửa của giảng viên.</p></details>
+  <details class="glass"><summary>Tiến độ có được lưu không?</summary><p>Không. Tải lại trang là bắt đầu lại.</p></details>
+  <details class="glass"><summary>Trang có chấm câu tôi gõ không?</summary><p>Không chấm tự động. Bạn tự đánh giá sau khi so với gợi ý.</p></details>
+</section>
+</main>
+<footer>Nhập vai Sinh Viên Y – POM 1. Công cụ luyện tập, không thay thế tư vấn y khoa.</footer>
+
+<script>
+// Mỗi ca: tên | lời mở đầu | hỏi bệnh | chẩn đoán, xử trí | thông tin khác | hỏi 1 | đáp 1 | hỏi 2 | đáp 2 | vấn đáp | gợi ý
+const C=`Liệt mặt|Bác sĩ, mặt tôi bị méo, mắt nhắm không kín.|Khởi phát, diễn tiến; khô mắt; tai, nghe; dấu hiệu sọ não; tai nạn; tiền sử, thuốc, dị ứng.|Liệt dây VII ngoại biên sau chấn thương. Nhập khoa Thần kinh, CT xương thái dương, thuốc nếu phù hợp, phục hồi chức năng.|Bảo vệ mắt: nước mắt nhân tạo, mỡ mắt, che khi ngủ. Ăn mềm, tập cơ mặt.|Tôi méo mặt cả đời không?|Đa số cải thiện sau vài tuần đến vài tháng, một số còn di chứng; sẽ đánh giá lại.|Do khâu sai phải không?|Chưa thể kết luận; sẽ khám, xem hồ sơ và giải thích trung thực.|Người bệnh trách bác sĩ tuyến trước?|Lắng nghe, không đổ lỗi, không bao che, báo người phụ trách.
+Tiêu chảy 24 tháng|Sao không truyền dịch cho con tôi ngay từ đầu?|Số lần, tính chất phân; nôn; uống được không; đi tiểu; li bì; cách pha oresol.|Tiêu chảy cấp, nay mất nước nặng. Truyền dịch ngay, theo dõi sát.|Mất nước nhẹ thì uống oresol là lựa chọn đầu; bệnh đã tiến triển. Tiếp tục ăn bú, bổ sung kẽm.|Oresol làm con đi ngoài thêm?|Pha đúng thì không. Pha đúng lượng nước ghi trên gói; pha đặc rất nguy hiểm.|Có cho uống thuốc cầm được không?|Không tự dùng thuốc cầm tiêu chảy hay kháng sinh.|Người nhà to tiếng, quay video?|Cấp cứu trẻ trước, bình tĩnh, mời nói chuyện riêng, báo trưởng kíp.
+Viêm tai giữa|Con tôi sốt, quấy khóc. Cháu có bị điếc không?|Sốt; kéo tai; chảy dịch; bú; ho sổ mũi trước đó; viêm tai cũ; dị ứng thuốc.|Viêm tai giữa cấp. Uống, nhỏ thuốc đúng đơn, tái khám sau 5 ngày.|Giữ sạch mũi, không ngoáy tai. Sưng sau tai, chảy mủ, li bì, co giật: đến ngay.|Có phải kiêng tắm không?|Không, tắm nước ấm và tránh nước vào tai.|Con có điếc không?|Điều trị đúng thì hiếm; có thể nghe kém tạm thời, cần tái khám.|Mẹ hỏi dồn khi phòng khám đông?|Trả lời nỗi lo chính, đưa dặn dò viết, nhờ hỗ trợ.
+Viêm phổi thùy|Cho tôi đơn về uống, tôi còn nhiều việc.|Sốt, ho, đờm, đau ngực, khó thở; bệnh nền; hút thuốc; dị ứng kháng sinh.|Viêm phổi thùy. Cần nhập viện dùng kháng sinh và theo dõi oxy.|Về nhà có thể suy hô hấp, nhiễm khuẩn huyết, tràn mủ màng phổi.|Tôi vẫn về thì sao?|Đó là quyền của anh/chị; cần ký cam kết, hẹn khám trong 24 giờ, dặn dấu hiệu cấp cứu.|Đỡ sốt ngừng thuốc được không?|Không, dùng đủ số ngày được chỉ định.|Người bệnh từ chối nhập viện?|Tìm lý do, giải thích nguy cơ, mời cấp trên, ghi hồ sơ.
+Can lệch cẳng tay|Có phải bác sĩ bó bột không tốt?|Cơ chế ngã; ngày bó; bột lỏng, vỡ; tê, lạnh ngón; tái khám; tiền sử.|Can lệch hai xương cẳng tay. Có chỉ định mổ chỉnh và cố định xương.|Sau mổ kê cao tay, tập ngón sớm. Tê, tím, đau tăng, sốt: báo ngay.|Do bó bột sai à?|Chưa thể kết luận; di lệch có thể xảy ra, cần xem lại phim và hồ sơ.|Có nên chuyển tuyến?|Đó là quyền của gia đình; chúng tôi hỗ trợ hồ sơ.|Bạn thấy đồng nghiệp làm sai kỹ thuật?|Trao đổi riêng, báo người phụ trách, báo cáo sự cố.
+Lao phổi|Tôi ho ra máu, người nhà có bị lây không?|Ho, lượng máu; sốt chiều, sụt cân; tiếp xúc lao; bệnh nền; người sống cùng.|Lao phổi, chữa được. Nhập viện, phác đồ thường 6 tháng.|Uống đủ, đều. Đeo khẩu trang, phòng thoáng. Vàng da, nhìn mờ: báo ngay.|Có phải ăn riêng bát đũa?|Không cần: lao phổi lây qua không khí. Người nhà cần khám sàng lọc.|Khỏe rồi ngừng thuốc được không?|Không, dễ tái phát và kháng thuốc.|Cơ quan gọi hỏi bệnh của người bệnh?|Giữ bí mật; chỉ cung cấp theo quy định.
+Bệnh lậu|Tôi có lây cho vợ/chồng không? Có còn có con được không?|Hỏi riêng tư: tiểu buốt, tiết dịch, đau bụng; kháng sinh đã dùng; bạn tình; dị ứng.|Bệnh lậu, chữa được. Kháng sinh theo phác đồ, xét nghiệm thêm bệnh lây khác.|Kiêng quan hệ ít nhất 7 ngày và đến khi bạn tình được trị. Xét nghiệm lại sau 3 tháng.|Có lây cho người kia không?|Có thể, kể cả không triệu chứng; cần khám và trị cùng.|Có ảnh hưởng việc có con?|Để lâu có thể vô sinh; trị sớm giảm nhiều nguy cơ.|Vợ/chồng đến hỏi kết quả?|Không tiết lộ khi chưa đồng ý, không nói dối, vận động chia sẻ.
+Viêm phổi 6 tháng|Nằm viện sợ lây thêm, cho con tôi về nhé?|Sốt, ho, khó thở; bú; tím, ngừng thở, co giật; sinh non; tiêm chủng.|Viêm phổi có khó thở. Bé cần nhập viện.|Rửa tay, khẩu trang giảm lây chéo. Rút lõm ngực, tím, bỏ bú, li bì: gọi ngay.|Nhà gần viện, về được không?|Không nên: trẻ nhỏ có thể nặng rất nhanh và ở nhà không theo dõi được.|Thở nhanh là bao nhiêu?|Trẻ 2–11 tháng: từ 50 lần/phút khi nằm yên.|Quyết định của gia đình có thể hại trẻ?|Giải thích, gỡ rào cản, mời cấp trên; an toàn của trẻ là trên hết.
+Viêm gan do rượu|Cho ông nhà tôi nằm viện, về lại uống mất.|Vàng da, nôn máu, phân đen, lú lẫn; lượng rượu; run, co giật khi ngừng.|Viêm gan do rượu. Đánh giá độ nặng và nguy cơ cai trước khi cho về; nặng thì nhập viện.|Cần bỏ rượu, nhưng nghiện lâu không tự ngừng đột ngột: phải có bác sĩ theo dõi.|Uống ít bia được không?|Không, kể cả lượng nhỏ.|Khi nào phải vào viện ngay?|Nôn máu, phân đen, lơ mơ, co giật, sốt, bụng to nhanh.|Bạn học nói “nghiện thì chữa làm gì”?|Góp ý riêng: không phán xét, người bệnh cần được hỗ trợ.
+Viêm ruột thừa|Tiêm thuốc cho tôi về, mai thi xong tôi mổ.|Giờ đau, vị trí; sốt, nôn; kinh cuối nếu là nữ; giờ ăn cuối; thuốc, dị ứng.|Viêm ruột thừa cấp. Mổ nội soi cấp cứu, nhịn ăn uống từ bây giờ.|Chậm có thể vỡ, viêm phúc mạc. Cấp giấy để xin hoãn thi.|Chỉ dùng kháng sinh được không?|Chỉ một số ca chọn lọc, theo dõi tại viện; không điều trị ở nhà.|Bao giờ đi học lại?|Sinh hoạt nhẹ thường sau khoảng 1 tuần nếu không biến chứng.|Người bệnh nhờ sinh viên kê thuốc?|Nói rõ vai trò, không tự kê, báo bác sĩ trực.`.split('\n').map(l=>l.split('|'));
+
+const $=id=>document.getElementById(id);
+// Ảnh đại diện: da | màu tóc | kiểu tóc | áo | miệng | phụ kiện
+const tear='<path d="M36 51q-5 8 0 9t0-9" fill="#8fd0f0"/>';
+const P=[
+['#ffdcbc','#3b2a25','long','#6c8ebf','tilt','<g fill="none" stroke="#6b4a55" stroke-width="1.5"><circle cx="40" cy="46" r="7"/><circle cx="60" cy="46" r="7"/><path d="M47 46h6"/></g>'],
+['#ffdfc4','#4a342c','baby','#f6c453','cry',tear],
+['#ffdfc4','#4a342c','baby','#8fc7a8','cry','<circle cx="77" cy="48" r="5" fill="#f26d6d" opacity=".75"/>'+tear],
+['#f3c9a0','#2b2222','short','#5b7f95','sad','<path d="M54 60l17 8" stroke="#aab" stroke-width="3"/><circle cx="72" cy="68.5" r="2.5" fill="#e5484d"/>'],
+['#ffdcbc','#2b2222','short','#7aa6d8','sad','<path d="M34 74l18 20" stroke="#e88aa0" stroke-width="3"/><rect x="34" y="83" width="38" height="12" rx="6" fill="#fff" stroke="#d9c6cc"/><circle cx="34" cy="89" r="6" fill="#ffdcbc"/>'],
+['#eebd93','#a5a5a5','old','#8a7b6b','sad','<path d="M35 53l-11-7m41 7l11-7" stroke="#cbd"/><path d="M35 52h30v11q-15 9-30 0z" fill="#fff" stroke="#cdd5e0"/>'],
+['#f6cca6','#2b2222','short','#9b8bb4','sad',''],
+['#ffe2ca','#6a4a3a','baby','#ff9fb4','sad','<circle cx="50" cy="61" r="7" fill="#8fd0f0"/><circle cx="50" cy="61" r="3" fill="#fff"/>'],
+['#f2d272','#777777','old','#6f8f6a','sad',''],
+['#ffdcbc','#3b2a25','long','#d9768f','sad','<path d="M74 27q-7 11 0 12t0-12" fill="#8fd0f0"/>']];
+const AGE=['25 tuổi','24 tháng','15 tháng','40 tuổi','12 tuổi','57 tuổi','35 tuổi','6 tháng','55 tuổi','22 tuổi'];
+function ava(n){
+ const [skin,hc,type,cloth,mouth,extra]=P[n];
+ const back=type=='long'?`<path d="M19 72Q14 14 50 14T81 72Q66 80 50 72Q34 80 19 72Z" fill="${hc}"/>`:'';
+ const front={long:'M23 45Q22 17 50 17T77 45Q66 40 62 29Q48 43 23 45Z',short:'M22 45Q18 16 50 16T78 45Q72 30 64 29Q48 37 28 33Z',baby:'M49 21q-6-13 10-11q-9 2-3 11z',old:'M22 49Q19 30 33 24Q27 34 29 46ZM78 49Q81 30 67 24Q73 34 71 46Z'}[type];
+ const eyes=n==9?'<path d="M36 43l8 3-8 3M64 43l-8 3 8 3" fill="none" stroke="#2b1b1b" stroke-width="2.5"/>':'<circle cx="40" cy="46" r="3.2" fill="#2b1b1b"/><circle cx="60" cy="46" r="3.2" fill="#2b1b1b"/>';
+ const m={sad:'<path d="M45 61q5-5 10 0" fill="none" stroke="#a8404f" stroke-width="2.2"/>',tilt:'<path d="M43 58q8 0 14 5" fill="none" stroke="#a8404f" stroke-width="2.2"/>',cry:'<path d="M44 63q6-13 12 0q-6 4-12 0z" fill="#c4375a"/>'}[mouth];
+ return `<svg class="ava" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffe4eb"/>${back}<path d="M19 93Q25 69 50 69T81 93Q50 108 19 93Z" fill="${cloth}"/><g fill="${skin}"><circle cx="23" cy="48" r="5"/><circle cx="77" cy="48" r="5"/><ellipse cx="50" cy="45" rx="27" ry="26"/></g><path d="${front}" fill="${hc}"/>${eyes}<g fill="#ff8fa3" opacity=".45"><circle cx="33" cy="55" r="5"/><circle cx="67" cy="55" r="5"/></g>${m}${extra}</svg>`;
+}
+document.querySelectorAll('[data-ava]').forEach(e=>e.innerHTML=ava(+e.dataset.ava));
+
+let c,i,score,sec,timer,station;
+// Mỗi ca: xưng hô | xác nhận hành chính | đồng cảm | lý do khám | tóm tắt | chào kết
+const D=`anh/chị|Anh/chị là …, 25 tuổi, giáo viên, đúng không ạ?|Gương mặt thay đổi đột ngột chắc làm anh/chị rất lo. Anh/chị đi cùng ai không?|méo mặt, mắt nhắm không kín sau tai nạn|liệt dây VII sau chấn thương, nhập khoa Thần kinh, bảo vệ mắt ngay; đau, đỏ mắt, đau đầu thì báo ngay.|Tôi sẽ hướng dẫn anh/chị làm thủ tục nhập khoa Thần kinh.
+chị|Chị là mẹ của bé …, 24 tháng tuổi, đúng không ạ?|Thấy con mệt hơn, chị lo và băn khoăn là rất dễ hiểu.|bé sốt, tiêu chảy|bé đã mất nước nặng, cần truyền dịch; bé li bì hơn, co giật thì báo ngay.|Chúng tôi truyền dịch ngay và theo dõi bé, chị ở cạnh con nhé.
+chị|Chị là mẹ của bé …, 15 tháng tuổi, đúng không ạ?|Bé sốt, quấy khóc chắc chị mệt và lo nhiều.|bé sốt, quấy khóc|viêm tai giữa cấp, dùng thuốc đúng đơn, tránh nước vào tai, khám lại sau 5 ngày.|Cảm ơn chị. Chị nhận thuốc và đưa bé tái khám sau 5 ngày; có dấu hiệu nặng thì đến ngay.
+anh/chị|Anh/chị là …, 40 tuổi, đúng không ạ?|Đang sốt, đau ngực mà còn nhiều việc, chắc anh/chị rất sốt ruột.|sốt cao, ho đờm, đau ngực|viêm phổi thùy, nên nhập viện ngay; khó thở, tím, lú lẫn, ho ra máu thì báo ngay.|Nếu anh/chị đồng ý, tôi hướng dẫn làm thủ tục nhập viện.
+anh chị|Anh chị là bố mẹ cháu …, 12 tuổi, đúng không ạ?|Tay cháu còn cong sau một tháng bó bột, gia đình lo lắng là dễ hiểu.|kiểm tra tay sau bó bột|tay bị can lệch, nên mổ; tê, tím, lạnh ngón, đau tăng thì báo ngay.|Tôi sẽ hướng dẫn gia đình làm thủ tục nhập viện phẫu thuật.
+bác|Bác là …, 57 tuổi, đúng không ạ?|Ho ra máu chắc làm bác sợ, lại lo cho người nhà.|ho ra máu, đau ngực phải|lao phổi, chữa được; uống thuốc đủ 6 tháng, đeo khẩu trang, người nhà đi khám.|Tôi sẽ hướng dẫn bác nhập viện. Chào bác.
+anh/chị|Anh/chị là …, 35 tuổi, đúng không ạ? Ở đây thông tin được giữ kín.|Tôi hiểu anh/chị đang lo cho mình và cho gia đình.|đau bụng dưới, tiểu buốt|bệnh lậu, chữa được; dùng thuốc đúng, vợ/chồng cùng khám, kiêng quan hệ, tái khám.|Tôi sẽ kê đơn và hẹn anh/chị tái khám. Đau hoặc sốt tăng thì quay lại ngay.
+anh chị|Anh chị là bố mẹ của bé …, 6 tháng tuổi, đúng không ạ?|Anh chị sợ con lây thêm bệnh là lo lắng chính đáng.|bé sốt, ho, khó thở|bé viêm phổi, cần nhập viện; rút lõm ngực, tím, bỏ bú, li bì thì gọi ngay.|Tôi hướng dẫn anh chị làm thủ tục nhập viện cho bé.
+bác|Bác là …, 55 tuổi, đúng không ạ?|Bác đau bụng, vàng da chắc mệt nhiều. Bác đồng ý để người nhà cùng nghe chứ ạ?|đau bụng, vàng da|viêm gan do rượu, cần cai rượu có bác sĩ hỗ trợ; nôn máu, phân đen, lơ mơ thì vào viện ngay.|Sau khi đánh giá độ nặng, tôi sẽ hướng dẫn nhập viện hoặc hẹn khám lại sớm.
+bạn|Bạn là …, 22 tuổi, sinh viên, đúng không ạ?|Đang đau mà mai lại thi, bạn lo và sợ là dễ hiểu.|đau bụng, sốt nhẹ, buồn nôn|viêm ruột thừa cấp, nên mổ ngay, nhịn ăn uống, báo người thân.|Tôi hướng dẫn bạn nhập viện mổ và cấp giấy để xin hoãn thi.`.split('\n').map(l=>l.split('|'));
+// Câu hỏi bước 8: mỗi dòng một ca, dạng "Hỏi?Đáp", cách nhau bằng |
+const QA=`Tôi có bị méo mặt cả đời không?Đa số cải thiện nhiều, một số ít còn di chứng; chúng tôi sẽ đánh giá lại định kỳ.|Có phải do lúc khâu làm sai không?Chưa thể kết luận; phù nề, vỡ xương hay chính tai nạn đều có thể gây ra, chúng tôi sẽ khám, xem hồ sơ và giải thích rõ.|Bao lâu thì khỏi?Thường tính bằng tuần đến tháng.|Tôi có phải mổ không?Hiện ưu tiên nội khoa; chỉ mổ khi phim hoặc điện thần kinh cho thấy tổn thương nặng.|Tôi có đi dạy được không?Giai đoạn đầu nên nghỉ điều trị; khi dạy lại vẫn cần bảo vệ mắt.|Bệnh có lây không?Không.|Tôi đắp thuốc lá hay châm cứu được không?Không đắp lá lên mặt, mắt, vết thương; châm cứu phải do thầy thuốc chuyên khoa khi vết thương đã ổn.
+Sao không truyền ngay từ đầu?Lúc đó bé chưa đến mức cần truyền; điều trị đi theo mức độ mất nước từng thời điểm.|Có phải uống oresol nên đi ngoài nhiều hơn?Oresol pha đúng không làm bệnh nặng thêm; pha quá đặc thì nguy hiểm, chị cho tôi biết đã pha thế nào.|Con tôi có nguy hiểm không?Mất nước nặng là nguy hiểm, nhưng đã phát hiện và đang xử trí, chúng tôi theo dõi sát.|Cho uống thuốc cầm tiêu chảy, kháng sinh được không?Không tự dùng; kháng sinh chỉ khi có chỉ định.|Có phải kiêng ăn, ngừng sữa không?Không; tiếp tục bú, ăn mềm, chia nhiều bữa.|Pha oresol thế nào?Pha cả gói với đúng lượng nước ghi trên gói, không chia nhỏ, dùng trong 24 giờ.|Bệnh có lây không?Có thể; rửa tay sau khi thay tã và trước khi cho ăn.|Khi nào được về?Khi hết dấu mất nước, ăn uống được, đi ngoài giảm.
+Có phải kiêng tắm gội không?Không, chỉ tránh nước vào tai; nếu thủng màng nhĩ, chảy mủ thì giữ tai khô tuyệt đối.|Con có bị điếc không?Điều trị đúng thì hiếm; có thể nghe kém tạm thời, cần tái khám.|Nhỏ tai thế nào?Làm ấm lọ trong tay, cho bé nằm nghiêng, kéo vành tai xuống và ra sau, nhỏ đúng số giọt, giữ vài phút.|Hết sốt ngừng thuốc được không?Kháng sinh phải uống đủ liệu trình.|Phải kiêng ăn gì?Không cần kiêng; ăn mềm, bú đủ.|Bệnh có lây không?Viêm tai không lây, nhưng cảm cúm đi kèm có thể lây.|Làm sao để không bị lại?Tiêm phòng đủ, rửa tay, không bú bình khi nằm ngửa, tránh khói thuốc.
+Cho tôi đơn về uống được không?Tôi không khuyên, vì hiện cần theo dõi sát.|Nếu tôi vẫn về thì sao?Đó là quyền của anh/chị sau khi được tư vấn; cần ký cam kết, hẹn khám lại trong 24 giờ và nhớ dấu hiệu cấp cứu.|Nằm viện bao lâu?Thường khoảng một tuần, tùy đáp ứng.|Có khỏi hẳn không?Đa số khỏi nếu điều trị sớm, đủ liệu trình.|Có lây cho người nhà không?Có thể lây qua giọt bắn; đeo khẩu trang, che miệng khi ho, rửa tay.|Đỡ sốt ngừng thuốc được không?Không, dùng đủ số ngày được chỉ định.|Tôi ăn uống, vận động thế nào?Ăn mềm, đủ chất, uống đủ nước; nghỉ ngơi, đi lại nhẹ khi đỡ.
+Có phải bác sĩ bó bột không tốt?Chưa thể kết luận; di lệch thứ phát có thể xảy ra dù bó đúng, chúng tôi sẽ xem lại phim, hồ sơ.|Có nên chuyển tuyến trên?Đó là quyền của gia đình; tôi giải thích khả năng tại đây và hỗ trợ hồ sơ.|Không mổ được không?Gia đình được chọn, nhưng tay có thể cong và hạn chế chức năng lâu dài.|Mổ có nguy hiểm không?Có nguy cơ gây mê, nhiễm trùng, tổn thương thần kinh, mạch máu; không cao và được đánh giá trước mổ.|Bao giờ cháu chơi thể thao lại?Thường sau vài tháng, khi phim cho thấy liền xương chắc.|Có phải mổ lần nữa để rút đinh không?Thường có hẹn rút khi xương liền, tùy loại dụng cụ.|Tay có thẳng lại hoàn toàn không?Phần lớn kết quả tốt nhưng cần tập phục hồi; tôi không thể hứa 100%.
+Người nhà tôi có bị lây chưa?Có thể nhưng chưa chắc; cả nhà cần đi khám, trẻ nhỏ có thể cần thuốc dự phòng.|Có phải ăn riêng bát đũa không?Không cần; lao phổi lây qua không khí, quan trọng là khẩu trang và thông thoáng.|Bao lâu thì hết lây?Nguy cơ giảm nhiều sau khoảng 2 tuần điều trị đúng, đáp ứng tốt; xét nghiệm đờm sẽ xác nhận.|Khỏe rồi ngừng thuốc được không?Không, bệnh dễ tái phát và kháng thuốc.|Tôi ho ra máu nữa thì làm sao?Bình tĩnh, nằm nghiêng về bên phổi bệnh, khạc ra, gọi nhân viên y tế ngay.|Điều trị có tốn kém không?Thuốc lao được BHYT hoặc Chương trình Chống lao chi trả theo quy định.|Người khác có biết tôi bị lao không?Thông tin được bảo mật; cơ sở y tế chỉ khai báo bệnh truyền nhiễm theo quy định.
+Tôi có lây cho vợ/chồng không?Có thể, kể cả khi người kia không có triệu chứng; cần khám và điều trị cùng.|Có ảnh hưởng việc có con không?Điều trị sớm thì nguy cơ thấp hơn nhiều; nếu khó có con sẽ kiểm tra thêm.|Tôi có bắt buộc nói với vợ/chồng không?Tôi giữ kín thông tin, nhưng khuyên anh/chị nói để người kia được chữa; tôi hỗ trợ cách nói.|Vợ/chồng tôi ngoại tình phải không?Kết quả này không cho biết thời điểm và nguồn lây; nhiều người mang bệnh mà không biết.|Sao tôi uống kháng sinh 1 tuần không đỡ?Có thể thuốc hoặc liều không phù hợp, vi khuẩn kháng thuốc, có bệnh kèm hoặc tái nhiễm.|Có lây qua khăn, bồn cầu, bể bơi không?Gần như không; chủ yếu qua quan hệ tình dục.|Khỏi rồi có bị lại không?Có thể; nên dùng bao cao su.
+Cho đơn về được không?Tôi không khuyên vì bé còn nhỏ và đang khó thở.|Nằm viện bị lây thêm thì sao?Vẫn có nguy cơ nhưng giảm được bằng rửa tay, khẩu trang; ở nhà không được theo dõi còn nguy hiểm hơn.|Nếu gia đình vẫn xin về thì sao?Tôi mời bác sĩ cấp trên cùng tư vấn vì phải đặt lợi ích của bé lên trước; có dấu nguy hiểm phải quay lại ngay.|Bé nằm viện bao lâu?Thường khoảng 5–7 ngày, tùy đáp ứng.|Con có phải thở máy không?Đa số không; bé được hỗ trợ oxy theo mức độ.|Dùng kháng sinh có hại không?Chỉ dùng khi cần, đúng loại, đúng liều và có theo dõi.|Thở thế nào là nhanh?Trẻ 2–11 tháng: từ 50 lần/phút trở lên khi nằm yên.|Chi phí thế nào?Trẻ dưới 6 tuổi được BHYT chi trả 100% trong phạm vi quyền lợi.
+Sao không cho nằm viện, về ông ấy lại uống?Lo lắng này rất đúng; chúng tôi sẽ đánh giá lại, nguy cơ uống tiếp và cai rượu cũng là lý do cân nhắc nhập viện.|Gan có hồi phục không?Bỏ rượu sớm thì gan có thể cải thiện đáng kể; phần đã xơ khó trở lại.|Uống ít bia được không?Không, kể cả lượng nhỏ.|Cai rượu bằng cách nào?Bác sĩ chuyên khoa hỗ trợ thuốc và tư vấn, gia đình đồng hành; không tự ngừng đột ngột nếu uống nhiều lâu năm.|Bệnh có lây không?Không; nhưng nên xét nghiệm viêm gan B, C.|Uống thuốc bổ gan, thuốc nam được không?Cần hỏi bác sĩ trước, có loại làm gan nặng thêm.|Phải ăn kiêng gì?Không kiêng đạm quá mức; giảm muối nếu phù, bụng to.
+Tiêm giảm đau để thi xong rồi mổ được không?Không nên: thuốc giảm đau che triệu chứng trong khi ruột thừa có thể vỡ.|Mổ có nguy hiểm không?Là phẫu thuật phổ biến; vẫn có nguy cơ gây mê, chảy máu, nhiễm trùng và được đánh giá trước mổ.|Bao giờ tôi đi học, đi thi lại?Sinh hoạt nhẹ thường sau khoảng 1 tuần nếu không biến chứng.|Cắt ruột thừa có ảnh hưởng gì không?Hầu như không ảnh hưởng sức khỏe lâu dài.|Sau mổ ăn gì?Khi bác sĩ cho phép: ăn lỏng rồi đặc dần, đủ chất.|Sẹo có to không?Mổ nội soi để lại sẹo nhỏ.|Có cần báo bố mẹ không?Bạn đủ tuổi tự quyết; tôi khuyên báo người thân để có người chăm sóc.|Tôi có BHYT sinh viên thì sao?Được chi trả theo mức hưởng trên thẻ, trong phạm vi quyền lợi.`.split('\n').map(l=>l.split('|').map(x=>{const k=x.indexOf('?')+1;return[x.slice(0,k),x.slice(k)]}));
+let pick;
+const turns=()=>{const [x,xn,dc,ld,tt,kt]=D[C.indexOf(c)];return[
+ [1,c[1],'Khai thác bệnh sử, tiền sử: bạn sẽ hỏi gì?',c[2]],
+ [2,'(Vào phòng và ngồi xuống)','Tiêu chí 1: chào hỏi, xác nhận thông tin.',`Chào ${x}, tôi là bác sĩ …, người trực tiếp khám. ${xn}`],
+ [2,'Dạ đúng rồi bác sĩ.','Tiêu chí 2: thể hiện đồng cảm, quan tâm.',dc],
+ [2,'Không biết có sao không bác sĩ?','Tiêu chí 3: nêu lý do cuộc gặp.',`Hôm nay đến khám vì ${ld}. Đã có kết quả, ${x} có muốn nghe ngay bây giờ không ạ?`],
+ [2,'Dạ, bác sĩ nói đi ạ.','Tiêu chí 4: cung cấp thông tin bệnh (mục 4–6 của bảng điểm).',`<b>Chẩn đoán, xử trí:</b> ${c[3]}<br><b>Thông tin khác:</b> ${c[4]}`],
+ [2,'Dạ, tôi nghe rồi ạ.','Tiêu chí 5: khuyến khích người bệnh hỏi.',`Những điều tôi vừa nói, ${x} có gì thắc mắc không ạ?`],
+ [2,`1. ${pick[0][0]}<br>2. ${pick[1][0]}`,'Tiêu chí 6: giải thích, trả lời câu hỏi.',`1. ${pick[0][1]}<br>2. ${pick[1][1]}`],
+ [2,'Dạ, tôi hiểu rồi.','Tiêu chí 7: kiểm tra lại thông tin.',`Để chắc là tôi nói rõ, ${x} nhắc lại giúp tôi: bệnh gì, sắp làm gì, khi nào cần báo ngay?`],
+ [2,'Dạ, đúng vậy ạ.','Tiêu chí 8: tóm tắt vấn đề chính.',`Tôi xin tóm tắt: ${tt}`],
+ [2,'Cảm ơn bác sĩ.','Tiêu chí 9: cảm ơn, hướng dẫn bước tiếp theo.',kt],
+ [3,c[9],'Tính chuyên nghiệp: bạn xử trí thế nào?',c[10]]]};
+
+function clock(){$('time')&&($('time').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'))}
+function start(n){
+ c=C[n];i=score=station=0;
+ const pool=[...QA[n]];pick=[0,1].map(()=>pool.splice(Math.random()*pool.length|0,1)[0]);
+ [...$('chips').children].forEach((b,k)=>{b.className=k==n?'':'ghost';b.setAttribute('aria-pressed',k==n)});
+ show();
+}
+function show(){
+ const t=turns()[i];
+ if(!t){clearInterval(timer);$('stage').innerHTML=`<h3>Hoàn thành ca ${c[0]}</h3><p>Bạn tự chấm đạt ${score}/11 mục.</p><br><button onclick="start(${C.indexOf(c)})">Làm lại ca này</button>`;return}
+ if(t[0]!=station){station=t[0];sec=360;clearInterval(timer);timer=setInterval(()=>{if(sec)sec--;clock()},1000)}
+ $('stage').innerHTML=`<div class="bar"><b>Mục ${i+1}/11, trạm ${station}</b><span id="time" aria-label="Thời gian còn lại"></span></div>
+ <div class="patient">${ava(C.indexOf(c))}<div><small class="soft">Bệnh nhân ${AGE[C.indexOf(c)]}</small><div class="bubble">${t[1]}</div></div></div><label for="ans">${t[2]}</label><textarea id="ans"></textarea>
+ <div id="hint"><button id="see">Xem gợi ý</button></div>`;
+ clock();
+ $('see').onclick=()=>{$('hint').innerHTML=`<div class="bubble me">${t[3]}</div><div class="row"><button id="ok">Tôi đã đạt</button><button class="ghost" id="no">Cần luyện thêm</button></div>`;
+  $('ok').onclick=()=>{score++;i++;show()};$('no').onclick=()=>{i++;show()}};
+}
+C.forEach((x,n)=>{const b=document.createElement('button');b.innerHTML=ava(n)+`<span>${x[0]}</span>`;b.onclick=()=>start(n);$('chips').append(b)});
+start(0);clearInterval(timer);
+// Đồng hồ chỉ chạy khi người học bắt đầu gõ hoặc xem gợi ý ở ca đầu
+$('stage').addEventListener('focusin',()=>{if(station==1&&sec==360){clearInterval(timer);timer=setInterval(()=>{if(sec)sec--;clock()},1000)}},{once:true});
+$('random').onclick=()=>{start(Math.random()*C.length|0);$('sim').scrollIntoView()};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
